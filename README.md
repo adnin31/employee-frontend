@@ -1,73 +1,100 @@
-# React + TypeScript + Vite
+# Employee Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript frontend for the Employee Management system, built with Vite and TailwindCSS.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✅ Prerequisites
 
-## React Compiler
+| App | Version | Download |
+|-----|---------|----------|
+| [Node.js](https://nodejs.org/) | v18+ | Required |
+| [npm](https://www.npmjs.com/) | v9+ | Comes with Node.js |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> The backend must be running before the frontend can fetch any data. See [employee-backend](https://github.com/adnin31/employee-backend).
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Clone the repository
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone git@adnin-personal:adnin31/employee-frontend.git
+cd employee-frontend
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3. Configure the API base URL
+
+Open `src/api/client.ts` and set the `baseURL` to point to your running backend:
+
+```typescript
+// Using localhost
+baseURL: 'http://localhost:7000/api/v1',
+
+// Or using OrbStack magic domain (macOS with OrbStack)
+baseURL: 'https://api.employee-backend.orb.local/api/v1',
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+The app will be available at: **[http://localhost:5173](http://localhost:5173)**
+
+---
+
+## 🔐 Default Login
+
+| Field | Value |
+|-------|-------|
+| Email | `admin@company.com` |
+| Password | `admin123` |
+| Role | HRD (Admin) |
+
+---
+
+## 🗺️ Available Routes
+
+| Route | Access | Description |
+|-------|--------|-------------|
+| `/login` | Public | Login page (redirects if already logged in) |
+| `/` | All users | Attendance check-in / check-out |
+| `/summary` | All users | Attendance history with date filters |
+| `/profile` | All users | View and edit your profile |
+| `/admin/employees` | HRD only | Employee Management (Add, Edit, Delete) |
+
+---
+
+## 🛠️ Tech Stack
+
+| Library | Purpose |
+|---------|---------|
+| [React 18](https://react.dev/) | UI framework |
+| [Vite](https://vitejs.dev/) | Build tool & dev server |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [TailwindCSS](https://tailwindcss.com/) | Styling |
+| [TanStack Query](https://tanstack.com/query) | Data fetching & caching |
+| [React Router v6](https://reactrouter.com/) | Client-side routing |
+| [React Hook Form](https://react-hook-form.com/) | Form handling |
+| [Zod](https://zod.dev/) | Schema validation |
+| [Axios](https://axios-http.com/) | HTTP client |
+| [Lucide React](https://lucide.dev/) | Icons |
+
+---
+
+## 📦 Build for Production
+
+```bash
+npm run build
+```
+
+Output will be in the `dist/` folder.
